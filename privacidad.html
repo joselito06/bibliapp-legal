@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BibliApp – Política de Privacidad</title>
+  <style>
+    :root {
+      --primary:   #117a65;
+      --primary-lt:#d5f5e3;
+      --accent:    #1e8449;
+      --text:      #1c2833;
+      --muted:     #566573;
+      --bg:        #f8f9fa;
+      --white:     #ffffff;
+      --border:    #d5d8dc;
+      --radius:    10px;
+      --shadow:    0 2px 12px rgba(0,0,0,.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: 16px; line-height: 1.7;
+      background: var(--bg); color: var(--text);
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #1abc9c 100%);
+      color: #fff; text-align: center;
+      padding: 56px 24px 48px;
+    }
+    header .app-icon {
+      width: 72px; height: 72px; border-radius: 18px;
+      background: rgba(255,255,255,.2);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 36px; margin-bottom: 16px;
+    }
+    header h1 { font-size: 2rem; font-weight: 700; letter-spacing: .5px; }
+    header .subtitle { font-size: 1.05rem; opacity: .85; margin-top: 6px; }
+    header .date-badge {
+      display: inline-block; margin-top: 16px;
+      background: rgba(255,255,255,.15); border-radius: 20px;
+      padding: 4px 16px; font-size: .85rem; opacity: .9;
+    }
+
+    /* ── Nav ── */
+    nav {
+      background: var(--white); border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 100;
+      overflow-x: auto; white-space: nowrap; padding: 0 16px;
+    }
+    nav a {
+      display: inline-block; padding: 14px 14px;
+      font-size: .82rem; font-weight: 500;
+      color: var(--primary); text-decoration: none;
+      border-bottom: 3px solid transparent; transition: border-color .2s;
+    }
+    nav a:hover { border-color: var(--primary); }
+
+    /* ── Layout ── */
+    .container { max-width: 820px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    /* ── Sections ── */
+    section {
+      background: var(--white); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 32px 36px;
+      margin-bottom: 24px; border-left: 4px solid var(--primary);
+    }
+    section h2 {
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--primary); margin-bottom: 16px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    section h2 .num {
+      background: var(--primary); color: #fff;
+      width: 28px; height: 28px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: .78rem; font-weight: 700; flex-shrink: 0;
+    }
+    section h3 {
+      font-size: 1rem; font-weight: 600; color: var(--accent);
+      margin: 20px 0 8px;
+    }
+    section p { color: var(--text); margin-bottom: 10px; }
+    section ul { list-style: none; padding: 0; margin: 8px 0 10px; }
+    section ul li {
+      padding: 6px 0 6px 24px; position: relative; color: var(--text);
+    }
+    section ul li::before {
+      content: '›'; position: absolute; left: 6px;
+      color: var(--primary); font-weight: 700; font-size: 1.1rem;
+    }
+
+    /* ── Tabla de terceros ── */
+    .table-wrap { overflow-x: auto; margin: 16px 0; }
+    table {
+      width: 100%; border-collapse: collapse;
+      font-size: .88rem; min-width: 520px;
+    }
+    th {
+      background: var(--primary-lt); color: var(--primary);
+      font-weight: 600; padding: 10px 14px; text-align: left;
+      border: 1px solid var(--border);
+    }
+    td {
+      padding: 9px 14px; border: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f4fdf8; }
+    td a { color: var(--primary); text-decoration: none; font-size: .82rem; }
+    td a:hover { text-decoration: underline; }
+
+    /* ── Tabla de permisos ── */
+    .perm-table th { background: #eaf2ff; color: #1a5276; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center; padding: 32px 24px;
+      color: var(--muted); font-size: .85rem;
+      border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--primary); text-decoration: none; }
+    footer .links { margin-top: 10px; }
+    footer .links a { margin: 0 10px; }
+
+    @media (max-width: 600px) {
+      section { padding: 24px 20px; }
+      header h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="app-icon">📖</div>
+  <h1>BibliApp</h1>
+  <p class="subtitle">Política de Privacidad</p>
+  <span class="date-badge">Última actualización: marzo 2026</span>
+</header>
+
+<nav>
+  <a href="#sec1">1. Qué recopilamos</a>
+  <a href="#sec2">2. Cómo lo usamos</a>
+  <a href="#sec3">3. Qué NO recopilamos</a>
+  <a href="#sec4">4. Publicidad</a>
+  <a href="#sec5">5. Permisos</a>
+  <a href="#sec6">6. Retención</a>
+  <a href="#sec7">7. Seguridad</a>
+  <a href="#sec8">8. Menores</a>
+  <a href="#sec9">9. Transferencia</a>
+  <a href="#sec10">10. Sus derechos</a>
+  <a href="#sec11">11. Cambios</a>
+  <a href="#sec12">12. Contacto</a>
+</nav>
+
+<div class="container">
+
+  <section style="border-left-color:#1a5276; background:#eaf4fb;">
+    <p><strong>JBN Code</strong> ("nosotros") opera la aplicación móvil <strong>BibliApp</strong>. Esta Política de Privacidad describe cómo recopilamos, usamos y protegemos su información. Al usar BibliApp, acepta las prácticas aquí descritas.</p>
+  </section>
+
+  <section id="sec1">
+    <h2><span class="num">1</span> Información que Recopilamos</h2>
+
+    <h3>1.1 Datos almacenados localmente en su dispositivo</h3>
+    <p>BibliApp guarda la siguiente información <strong>exclusivamente en su dispositivo</strong>. Nunca se envía a nuestros servidores:</p>
+    <ul>
+      <li>Progreso de lectura: libros y capítulos leídos, versículos contados.</li>
+      <li>Racha de lectura diaria y tiempo total de uso de la app.</li>
+      <li>Libro y capítulo de lectura actuales (para continuar donde lo dejó).</li>
+      <li>Preferencias de idioma de la interfaz (español, inglés, francés, portugués, rumano).</li>
+      <li>Tema visual seleccionado (claro, oscuro, alto contraste, etc.).</li>
+      <li>Versión de la Biblia activa (nombre del archivo de base de datos).</li>
+      <li>Hora de notificación diaria y estado de activación.</li>
+      <li>Configuración de Text-to-Speech (anunciar números de versículos, títulos de capítulos).</li>
+    </ul>
+
+    <h3>1.2 Datos recopilados por servicios de terceros</h3>
+    <p>Los siguientes servicios integrados en BibliApp pueden recopilar datos según sus propias políticas:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Servicio</th><th>Datos que puede recopilar</th><th>Más información</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Google AdMob</strong></td>
+            <td>ID de publicidad del dispositivo, datos de uso, ubicación aproximada para anuncios personalizados.</td>
+            <td><a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></td>
+          </tr>
+          <tr>
+            <td><strong>Firebase Analytics</strong></td>
+            <td>Eventos de uso anónimos, tipo de dispositivo, idioma, versión del sistema operativo.</td>
+            <td><a href="https://firebase.google.com/support/privacy" target="_blank">firebase.google.com/support/privacy</a></td>
+          </tr>
+          <tr>
+            <td><strong>Firebase Crashlytics</strong></td>
+            <td>Informes de fallos, estado del dispositivo al momento del error, pila de llamadas.</td>
+            <td><a href="https://firebase.google.com/support/privacy" target="_blank">firebase.google.com/support/privacy</a></td>
+          </tr>
+          <tr>
+            <td><strong>Firebase Remote Config</strong></td>
+            <td>Versión de la app instalada, para gestionar actualizaciones mínimas requeridas.</td>
+            <td><a href="https://firebase.google.com/support/privacy" target="_blank">firebase.google.com/support/privacy</a></td>
+          </tr>
+          <tr>
+            <td><strong>Firebase Cloud Messaging</strong></td>
+            <td>Token de notificaciones push del dispositivo (solo si activa las notificaciones).</td>
+            <td><a href="https://firebase.google.com/support/privacy" target="_blank">firebase.google.com/support/privacy</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec2">
+    <h2><span class="num">2</span> Cómo Usamos la Información</h2>
+    <p>La información local se usa únicamente para:</p>
+    <ul>
+      <li>Recordar su posición de lectura y continuar donde lo dejó.</li>
+      <li>Mostrar estadísticas y progreso de lectura en la pantalla de inicio.</li>
+      <li>Generar recomendaciones personalizadas de libros bíblicos.</li>
+      <li>Personalizar la interfaz (tema, idioma).</li>
+      <li>Programar notificaciones diarias a la hora elegida por el usuario.</li>
+    </ul>
+    <p>Los datos de terceros se usan para:</p>
+    <ul>
+      <li>Mostrar anuncios relevantes que permiten mantener BibliApp gratuita.</li>
+      <li>Analizar la estabilidad de la app y corregir errores.</li>
+      <li>Gestionar versiones mínimas de seguridad mediante Remote Config.</li>
+    </ul>
+  </section>
+
+  <section id="sec3">
+    <h2><span class="num">3</span> Información que NO Recopilamos</h2>
+    <p>JBN Code <strong>NO</strong> recopila ni almacena en sus servidores:</p>
+    <ul>
+      <li>Nombre, apellido ni ningún dato de identificación personal.</li>
+      <li>Dirección de correo electrónico ni número de teléfono.</li>
+      <li>Contraseñas o credenciales de acceso.</li>
+      <li>Ubicación geográfica precisa.</li>
+      <li>Contenido de mensajes o comunicaciones personales.</li>
+      <li>Información financiera o de pago.</li>
+      <li>Historial de navegación web.</li>
+    </ul>
+    <p>BibliApp <strong>no requiere registro de cuenta</strong> de usuario para funcionar.</p>
+  </section>
+
+  <section id="sec4">
+    <h2><span class="num">4</span> Publicidad Personalizada (Google AdMob)</h2>
+    <p>Google AdMob puede usar el ID de publicidad de Android para mostrar anuncios basados en intereses. Para limitar la personalización en su dispositivo:</p>
+    <ul>
+      <li>Vaya a <strong>Ajustes → Google → Anuncios</strong>.</li>
+      <li>Active <em>"Inhabilitar personalización de anuncios"</em> o <em>"Eliminar ID de publicidad"</em>.</li>
+    </ul>
+    <p>Más información: <a href="https://policies.google.com/technologies/ads" target="_blank">policies.google.com/technologies/ads</a></p>
+  </section>
+
+  <section id="sec5">
+    <h2><span class="num">5</span> Permisos de la Aplicación</h2>
+    <div class="table-wrap">
+      <table class="perm-table">
+        <thead>
+          <tr><th>Permiso</th><th>Para qué lo usa BibliApp</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>INTERNET</code></td>
+            <td>Descargar versiones de la Biblia y cargar anuncios de AdMob.</td>
+          </tr>
+          <tr>
+            <td><code>POST_NOTIFICATIONS</code></td>
+            <td>Enviar la notificación diaria del versículo. Solo se activa si el usuario la solicita explícitamente (Android 13+).</td>
+          </tr>
+          <tr>
+            <td><code>FOREGROUND_SERVICE</code><br><code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code></td>
+            <td>Mantener activo el servicio de lectura en voz alta (TTS) con controles en la barra de notificaciones.</td>
+          </tr>
+          <tr>
+            <td><code>USE_EXACT_ALARM</code></td>
+            <td>Programar la notificación diaria exactamente a la hora elegida por el usuario.</td>
+          </tr>
+          <tr>
+            <td><code>RECEIVE_BOOT_COMPLETED</code></td>
+            <td>Reprogramar las alarmas de notificación automáticamente si el dispositivo se reinicia.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec6">
+    <h2><span class="num">6</span> Retención y Eliminación de Datos</h2>
+    <p>Los datos locales se conservan mientras BibliApp esté instalada. Para eliminarlos:</p>
+    <ul>
+      <li><strong>Ajustes de Android → Aplicaciones → BibliApp → Almacenamiento → Borrar datos.</strong></li>
+      <li>Desinstalando BibliApp del dispositivo (todos los datos locales se eliminan permanentemente).</li>
+    </ul>
+  </section>
+
+  <section id="sec7">
+    <h2><span class="num">7</span> Seguridad</h2>
+    <ul>
+      <li>Almacenamiento en el espacio privado de la app (directorio <code>databases</code> de Android, inaccesible para otras apps).</li>
+      <li>Verificación de integridad (<code>PRAGMA integrity_check</code>) de cada base de datos descargada.</li>
+      <li>Todas las comunicaciones con servidores externos usan <strong>HTTPS</strong>.</li>
+      <li>Ningún dato personal se transmite a nuestros servidores.</li>
+    </ul>
+  </section>
+
+  <section id="sec8">
+    <h2><span class="num">8</span> Privacidad de Menores</h2>
+    <p>BibliApp no está dirigida específicamente a menores de 13 años, aunque puede usarse bajo supervisión parental al ser contenido familiar y religioso. No recopilamos conscientemente datos de menores de 13 años.</p>
+    <p>En cumplimiento de las políticas de Google Play, la Aplicación está configurada para no mostrar publicidad personalizada a usuarios identificados como menores de edad.</p>
+    <p>Si usted es padre/tutor y cree que su hijo ha proporcionado información personal, contáctenos en <a href="mailto:soporte.bibliaapp@gmail.com">soporte.bibliaapp@gmail.com</a>.</p>
+  </section>
+
+  <section id="sec9">
+    <h2><span class="num">9</span> Transferencia Internacional de Datos</h2>
+    <p>Los servicios de Google (AdMob, Firebase) pueden procesar datos en servidores ubicados fuera de su país, incluyendo Estados Unidos. Al usar BibliApp, consiente esta transferencia, sujeta a las políticas de privacidad de Google.</p>
+  </section>
+
+  <section id="sec10">
+    <h2><span class="num">10</span> Sus Derechos</h2>
+    <ul>
+      <li><strong>Acceso:</strong> consulte sus datos de progreso directamente en la pantalla de inicio de la app.</li>
+      <li><strong>Rectificación:</strong> edite sus preferencias desde la pantalla de Configuración.</li>
+      <li><strong>Eliminación:</strong> borre todos los datos desde Ajustes de Android o desinstalando la app.</li>
+    </ul>
+    <p>Para derechos sobre datos de Google (AdMob/Firebase): <a href="https://myaccount.google.com/privacy" target="_blank">myaccount.google.com/privacy</a></p>
+  </section>
+
+  <section id="sec11">
+    <h2><span class="num">11</span> Cambios a esta Política</h2>
+    <p>Podemos actualizar esta Política ocasionalmente. Le notificaremos sobre cambios significativos mediante un aviso dentro de BibliApp antes de que entren en vigor. La fecha de "Última actualización" al inicio de este documento indica cuándo se realizaron los últimos cambios.</p>
+  </section>
+
+  <section id="sec12">
+    <h2><span class="num">12</span> Contacto</h2>
+    <ul>
+      <li>Correo electrónico: <a href="mailto:soporte.bibliaapp@gmail.com">soporte.bibliaapp@gmail.com</a></li>
+      <li>Sección "Acerca de" dentro de la Aplicación.</li>
+    </ul>
+    <p>Respondemos en un máximo de <strong>30 días hábiles</strong>.</p>
+  </section>
+
+</div>
+
+<footer>
+  <strong>BibliApp</strong> — JBN Code &copy; 2026 — Todos los derechos reservados
+  <div class="links">
+    <a href="terminos.html">Términos y Condiciones</a>
+    <a href="privacidad.html">Política de Privacidad</a>
+    <a href="mailto:soporte.bibliaapp@gmail.com">Contacto</a>
+  </div>
+</footer>
+
+</body>
+</html>
